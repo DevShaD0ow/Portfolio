@@ -21,7 +21,6 @@ export default function Hero() {
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
-                    // Mobile: position relative pour suivre le flux | Desktop: absolute
                     className="relative min-[970px]:absolute min-[970px]:top-1/3 min-[970px]:-translate-y-1/2 min-[970px]:left-16 w-full max-w-[85vw] md:max-w-[500px] pointer-events-none flex justify-center min-[970px]:justify-start"
                 >
                     <GraffitiSVG />
@@ -66,22 +65,43 @@ export default function Hero() {
                 </motion.div>
             </div>
 
-            {/* --- 3. HALO VIOLET --- */}
+            {/* --- 3. FORME SVG (Remplace le Halo Violet) --- */}
             <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
-                animate={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, x: 100 }}
+                animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 1.5, ease: "easeOut" }}
-                className="absolute pointer-events-none rounded-full"
-                style={{
-                    width: '900px',
-                    height: '900px',
-                    bottom: '-150px',
-                    right: '-150px',
-                    background: 'radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(139, 92, 246, 0) 60%)',
-                    filter: 'blur(100px)',
-                    zIndex: 0
-                }}
-            />
+                className="absolute bottom-0 right-0 pointer-events-none z-0"
+            >
+                <svg
+                    width="947"
+                    height="900"
+                    viewBox="0 0 947 900"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="w-auto h-[70dvh] md:h-[90dvh]" // Ajuste la taille selon tes besoins
+                >
+                    <g filter="url(#filter0_i_0_1)">
+                        <path d="M0 566C0 253.407 423.763 0 946.5 0V899.5L175.5 894.385C65.0044 801.782 0 688.43 0 566Z" fill="url(#paint0_linear_0_1)" fillOpacity="0.4" />
+                    </g>
+                    <defs>
+                        <filter id="filter0_i_0_1" x="0" y="0" width="956.5" height="903.5" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+                            <feFlood floodOpacity="0" result="BackgroundImageFix" />
+                            <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+                            <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+                            <feOffset dx="10" dy="4" />
+                            <feGaussianBlur stdDeviation="7.5" />
+                            <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1" />
+                            <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0" />
+                            <feBlend mode="normal" in2="shape" result="effect1_innerShadow_0_1" />
+                        </filter>
+                        <linearGradient id="paint0_linear_0_1" x1="473.25" y1="0" x2="473.25" y2="899.5" gradientUnits="userSpaceOnUse">
+                            <stop stopColor="#1E1E1E" />
+                            <stop offset="0.567308" stopColor="#3B155B" />
+                            <stop offset="1" stopColor="#848484" stopOpacity="0" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </motion.div>
 
             {/* --- 4. IMAGE (Masquée sous 970px) --- */}
             <motion.div
