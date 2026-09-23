@@ -55,10 +55,12 @@ export default function SkillIcon({ name, slug, image, color }: SkillIconProps) 
             </div>
 
             <motion.span
-                initial={{ opacity: 0, y: 15 }}
-                animate={isHovered ? { opacity: 1, y: 8 } : { opacity: 0, y: 15 }}
-                className="absolute bottom-2 left-0 right-0 text-center px-2 leading-tight"
-            >                <span className="text-[10px] md:text-sm font-black uppercase tracking-tighter text-white block">
+                initial={{ opacity: 0, y: 10 }}
+                animate={isHovered ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+                transition={{ duration: 0.2 }}
+                className="absolute bottom-2 left-0 right-0 text-center px-1.5 leading-tight pointer-events-none"
+            >
+                <span className={`${name.length > 10 ? "text-[8px] md:text-[11px]" : "text-[9px] md:text-xs"} font-bold uppercase tracking-tight text-white block`}>
                     {name}
                 </span>
             </motion.span>

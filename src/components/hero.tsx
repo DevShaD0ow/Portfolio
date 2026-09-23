@@ -55,7 +55,7 @@ export default function Hero() {
                                     <h2 className="text-white text-2xl md:text-3xl font-extrabold tracking-widest uppercase">
                                         {t.hero.jobTitle}
                                     </h2>
-                                    <p className="text-gray-400 text-sm font-normal leading-relaxed max-w-[300px]">
+                                    <p className="text-gray-400 text-base font-normal leading-relaxed max-w-[300px]">
                                         {t.hero.jobDesc}
                                     </p>
                                 </div>

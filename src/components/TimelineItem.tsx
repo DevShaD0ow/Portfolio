@@ -23,7 +23,7 @@ export function TimelineIntro({ isEnglish }: TimelineIntroProps) {
                     <User size={18} />
                     <span className="text-xs font-mono uppercase tracking-widest font-bold">About Me</span>
                 </div>
-                <p className="text-lg md:text-xl text-neutral-300 leading-relaxed font-light">
+                <p className="text-lg md:text-xl text-neutral-200 leading-relaxed font-light">
                     <span className="text-white font-medium italic">
                         {isEnglish ? "Developer & Designer " : "Développeur & Designer "}
                     </span>
@@ -56,20 +56,20 @@ export default function TimelineItem({ title, institution, period, description }
             {/* Le point noir classique */}
             <span className="absolute -left-[6px] top-2.5 h-3 w-3 rounded-full bg-black border border-white/20 group-hover:border-violet-500 group-hover:bg-violet-600 transition-all duration-300 shadow-sm" />
 
-            <div className="flex flex-col mb-1">
-                <span className="text-[10px] font-mono text-neutral-500 uppercase tracking-widest mb-1 group-hover:text-violet-400/60 transition-colors">
+            <div className="flex flex-col mb-1.5">
+                <span className="text-xs font-mono text-neutral-400 uppercase tracking-widest mb-1 group-hover:text-violet-400/80 transition-colors">
                     {period}
                 </span>
-                <h3 className="text-xl font-bold text-neutral-100 group-hover:text-violet-400 transition-colors">
+                <h3 className="text-xl md:text-2xl font-bold text-neutral-100 group-hover:text-violet-400 transition-colors">
                     {title}
                 </h3>
             </div>
 
-            <div className="text-sm font-medium text-neutral-400 mb-4 uppercase tracking-wide">
+            <div className="text-[15px] font-medium text-neutral-300 mb-3 uppercase tracking-wide">
                 {institution}
             </div>
 
-            <p className="text-neutral-500 text-sm leading-relaxed group-hover:text-neutral-400 transition-colors not-italic">
+            <p className="text-neutral-300/90 text-[15px] leading-relaxed group-hover:text-white transition-colors not-italic">
                 {description}
             </p>
         </motion.div>

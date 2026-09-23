@@ -68,8 +68,8 @@ export default function Home() {
             <div className="md:w-1/3 w-full relative z-10 mb-12 md:mb-0">
               <div className="md:sticky md:top-40">
                 <div className="sticky-text-layer relative flex flex-col items-start md:items-end uppercase font-black tracking-tighter leading-none pointer-events-none select-none">
-                  <h2 className="text-5xl md:text-6xl text-white opacity-[0.7]">{isEnglish ? "About" : "Parcours"}</h2>
-                  <h2 className="text-4xl md:text-6xl -mt-4 mr-0 md:mr-6" style={{ WebkitTextStroke: '1px rgba(167, 139, 250, 0.5)', color: 'transparent' }}>
+                  <h2 className="text-4xl md:text-5xl text-white opacity-[0.7]">{isEnglish ? "About" : "Parcours"}</h2>
+                  <h2 className="text-3xl md:text-5xl -mt-3 mr-0 md:mr-5" style={{ WebkitTextStroke: '1px rgba(167, 139, 250, 0.5)', color: 'transparent' }}>
                     {isEnglish ? "Me" : "Résumé"}
                   </h2>
                 </div>

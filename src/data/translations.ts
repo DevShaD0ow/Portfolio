@@ -99,13 +99,14 @@ const fr: TranslationStructure = {
     filters: { all: "Tout voir", game: "Jeux Vidéo", web: "Web & Front", dev: "DevOps & Outils" },
     hero: {
         jobTitle: "Développeur",
-        jobDesc: "Etudiant en cycle ingénieur à l'ESIEA spécialisé en développement logiciel.",
+        jobDesc: "Développeur web et logiciel, spécialisé en front-end (full-stack web & software).",
     },
     timeline: [
         { title: "BUT Informatique", institution: "IUT d'Orsay", period: "Sept 2023 - Présent", description: "Formation en informatique avec spécialisation en développement et réseaux." },
         { title: "Échange International", institution: "UQAC - Chicoutimi", period: "Janvier 2025 - Mai 2025", description: "Semestre d'échange académique au Québec pour découvrir de nouvelles méthodes." },
         { title: "Stage en Réseaux & Sécurité", institution: "DGA Essais de propulseurs - Saclay", period: "Mai - Juillet 2025", description: "Administration et sécurisation des infrastructures réseaux." },
-        { title: "Bidiplomation en Développement de Jeux", institution: "UQAC - Chicoutimi", period: "Août 2025 - Avril 2026", description: "Programme de double diplôme en Baccalauréat en Développement de Jeux Vidéo." },
+        { title: "Baccalauréat en Développement de Jeux Vidéo", institution: "UQAC - Chicoutimi", period: "Août 2025 - Avril 2026", description: "Programme de double diplôme en Baccalauréat en Développement de Jeux Vidéo." },
+        { title: "Stage en Développement", institution: "Toupret", period: "06 Mai - 31 Juillet 2026", description: "Développement SAP Fiori (vues CDS, tableaux de bord), développement web d'une application de gestion de badges avec base SQLite, et tutoriels vidéo pour la prise en main des outils IT." },
     ],
     projects: [
         { title: "Alone In Space - VR", description: "Jeu d'exploration spatiale en VR développé sous Unity." },
@@ -132,13 +133,14 @@ const en: TranslationStructure = {
     filters: { all: "View All", game: "Game Dev", web: "Web & Front", dev: "DevOps & Tools" },
     hero: {
         jobTitle: "Developer",
-        jobDesc: "Engineering student at ESIEA specializing in software development.",
+        jobDesc: "Software & Web Developer, specializing in front-end development (Full-Stack capabilities).",
     },
     timeline: [
         { title: "Associate Degree in CS", institution: "IUT of Orsay", period: "Sept 2023 - Present", description: "Computer science training with a specialization in development and networks." },
         { title: "International Exchange", institution: "UQAC - Chicoutimi", period: "Jan 2025 - May 2025", description: "Academic exchange semester in Quebec." },
         { title: "Network & Security Intern", institution: "DGA Propellant Testing", period: "May - July 2025", description: "Administration and securing of network infrastructures." },
-        { title: "Dual Degree in Game Development", institution: "UQAC - Chicoutimi", period: "Aug 2025 - Future", description: "Dual degree program for a Bachelor's in Video Game Development." },
+        { title: "Bachelor's in Video Game Development", institution: "UQAC - Chicoutimi", period: "Aug 2025 - Future", description: "Dual degree program for a Bachelor's in Video Game Development." },
+        { title: "Development Intern", institution: "Toupret", period: "May 06 - July 31, 2026", description: "SAP Fiori development (CDS views, dashboards), web development of a badge management application with SQLite database, and video tutorials for IT tools onboarding." },
     ],
     projects: [
         { title: "Alone In Space - VR", description: "VR space exploration game developed with Unity." },
