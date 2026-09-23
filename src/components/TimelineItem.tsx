@@ -21,7 +21,7 @@ export function TimelineIntro({ isEnglish }: TimelineIntroProps) {
             <div className="bg-white/5 border border-white/10 rounded-3xl p-6 md:p-8 backdrop-blur-md border-violet-500">
                 <div className="flex items-center gap-3 mb-4 text-violet-400">
                     <User size={18} />
-                    <span className="text-xs font-mono uppercase tracking-widest font-bold">About Me</span>
+                    <span className="text-xs font-mono uppercase tracking-widest font-bold">About Me.</span>
                 </div>
                 <p className="text-lg md:text-xl text-neutral-200 leading-relaxed font-light">
                     <span className="text-white font-medium italic">
