@@ -26,7 +26,7 @@ export default function Hero() {
         <section
             id="accueil"
             aria-labelledby="hero-title"
-            className="on-dark relative isolate min-h-[max(640px,100dvh)] overflow-hidden bg-[#05080F] text-[#F4F5F7]"
+            className="on-dark relative isolate h-[calc(100dvh-110px)] min-h-[560px] overflow-hidden bg-[#05080F] text-[#F4F5F7]"
         >
             {/* Ciel : dégradé + nébuleuses + étoiles */}
             <div
@@ -82,7 +82,7 @@ export default function Hero() {
                 style={{ background: "linear-gradient(to top, rgba(5,8,13,.97) 0%, rgba(5,8,13,.8) 28%, rgba(5,8,13,.3) 55%, transparent 76%), linear-gradient(to bottom, rgba(5,8,13,.55), transparent 22%)" }}
             />
 
-            <div className="absolute inset-x-0 bottom-0 mx-auto flex max-w-[1440px] flex-col gap-6 px-4 pb-10 md:px-[max(24px,4.5vw)] md:pb-14">
+            <div className="absolute inset-x-0 bottom-0 flex flex-col gap-6 px-4 pb-8 md:px-[2.5vw] md:pb-10">
                 <motion.h1
                     id="hero-title"
                     initial={{ opacity: 0, y: 24 }}

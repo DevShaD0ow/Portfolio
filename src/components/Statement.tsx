@@ -20,7 +20,7 @@ export default function Statement({ text }: { text: string }) {
     const words = text.split(" ");
 
     return (
-        <section aria-label="Intro" className="py-[clamp(96px,12vw,168px)]">
+        <section aria-label="Intro" className="pb-[clamp(96px,12vw,168px)] pt-[clamp(56px,7vw,88px)]">
             <div className="mx-auto max-w-[1240px] px-4 md:px-[4vw]">
                 <p ref={ref} className="display max-w-[1080px] text-[clamp(1.875rem,3.6vw,3rem)] leading-[1.08] tracking-[-0.035em]">
                     {words.map((word, i) => (
