@@ -1,181 +1,101 @@
 "use client";
-import { useEffect, useState, useRef, useLayoutEffect } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence } from "framer-motion";
 
-import TimelineItem, { TimelineIntro } from "@/components/TimelineItem";
-import ProjectCard from "@/components/ProjectCard";
 import Nav from "@/components/nav";
-import ContactSection from "@/components/contact";
-import PopUP from "@/components/popUP";
-import SkillIcon from "@/components/SkillIcon";
 import Hero from "@/components/hero";
+import Statement from "@/components/Statement";
+import TimelineItem from "@/components/TimelineItem";
+import SkillsTabs from "@/components/SkillsTabs";
+import ProjectPanels from "@/components/ProjectPanels";
+import ContactSection from "@/components/contact";
+import Footer from "@/components/Footer";
+import PopUP, { type SelectedProject } from "@/components/popUP";
 
-import { skillsData } from "@/data/skillsData";
 import { translations, projectsMedia } from "@/data/translations";
 import { useLanguage } from "@/context/LanguageContext";
-gsap.registerPlugin(ScrollTrigger);
+
+const SECTION = "mx-auto max-w-[1240px] px-4 md:px-[4vw] pb-[clamp(64px,7vw,96px)]";
 
 export default function Home() {
-  const contentRef = useRef<HTMLDivElement>(null);
   const { isEnglish } = useLanguage();
-  const currentLang = isEnglish ? "en" : "fr";
-  const t = translations[currentLang];
+  const t = translations[isEnglish ? "en" : "fr"];
+  const [selectedProject, setSelectedProject] = useState<SelectedProject | null>(null);
 
-  const [selectedProject, setSelectedProject] = useState<any>(null);
-
-  const educationItems = t.timeline.filter(item =>
-    item.institution.toLowerCase().includes("uqac") ||
-    item.institution.toLowerCase().includes("lycée") ||
-    item.institution.toLowerCase().includes("iut")
-  );
-  const experienceItems = t.timeline.filter(item => !educationItems.includes(item));
-
-  useLayoutEffect(() => {
+  useEffect(() => {
     window.scrollTo(0, 0);
-    const ctx = gsap.context(() => {
-      gsap.to(contentRef.current, { autoAlpha: 1, duration: 1, delay: 0.8 });
-      const mm = gsap.matchMedia();
-      mm.add("(min-width: 768px)", () => {
-        gsap.to(".sticky-text-layer", {
-          scrollTrigger: {
-            trigger: "#parcours",
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
-          y: 1200,
-          ease: "linear",
-        });
-      });
-    });
-    return () => ctx.revert();
   }, []);
 
+  const isEducation = (institution: string) => /uqac|lycée|iut/i.test(institution);
+  const educationItems = t.timeline.filter((item) => isEducation(item.institution));
+  const experienceItems = t.timeline.filter((item) => !isEducation(item.institution));
+
+  const projects: SelectedProject[] = t.projects.flatMap((text, index) => {
+    const media = projectsMedia[index];
+    return media ? [{ ...text, ...media }] : [];
+  });
+
   return (
-    <main className="min-h-screen font-sans text-neutral-200 overflow-x-hidden">
+    <main className="min-h-screen overflow-x-clip">
       <Nav />
-      <div id="accueil" className='z-20'>
-        <Hero />
-      </div>
+      <Hero />
 
-      <div ref={contentRef} className="relative z-20 px-6 md:px-12 lg:px-24 pb-24 pt-32 opacity-0 invisible">
+      <Statement text={t.intro} />
 
-        {/* --- SECTION PARCOURS --- */}
-        <section id="parcours" className="mb-48 max-w-6xl mx-auto scroll-mt-24">
-          <div className="flex flex-col md:flex-row-reverse gap-12 md:gap-24 relative">
-            <div className="md:w-1/3 w-full relative z-10 mb-12 md:mb-0">
-              <div className="md:sticky md:top-40">
-                <div className="sticky-text-layer relative flex flex-col items-start md:items-end uppercase font-black tracking-tighter leading-none pointer-events-none select-none">
-                  <h2 className="text-4xl md:text-5xl text-white opacity-[0.7]">{isEnglish ? "About" : "Parcours"}</h2>
-                  <h2 className="text-3xl md:text-5xl -mt-3 mr-0 md:mr-5" style={{ WebkitTextStroke: '1px rgba(167, 139, 250, 0.5)', color: 'transparent' }}>
-                    {isEnglish ? "Me" : "Résumé"}
-                  </h2>
-                </div>
-              </div>
-            </div>
-
-            <div className="md:w-2/3 w-full space-y-24">
-              <div>
-                <div className="flex items-center gap-4 mb-8">
-                  <div className="h-px w-10 bg-violet-500/50" />
-                  <h3 className="text-violet-400 font-mono text-xs uppercase tracking-[0.4em]">Intro</h3>
-                </div>
-                <TimelineIntro isEnglish={isEnglish} />
-              </div>
-
-              <div>
-                <div className="flex items-center gap-4 mb-10">
-                  <div className="h-px w-10 bg-violet-500/50" />
-                  <h3 className="text-violet-400 font-mono text-xs uppercase tracking-[0.4em]">Experience</h3>
-                </div>
-                {experienceItems.map((item, index) => <TimelineItem key={`exp-${index}`} {...item} />)}
-              </div>
-
-              <div>
-                <div className="flex items-center gap-4 mb-10">
-                  <div className="h-px w-10 bg-fuchsia-500/50" />
-                  <h3 className="text-fuchsia-400 font-mono text-xs uppercase tracking-[0.4em]">Education</h3>
-                </div>
-                {educationItems.map((item, index) => <TimelineItem key={`edu-${index}`} {...item} />)}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* --- COMPÉTENCES --- */}
-        <section id="competences" className="max-w-6xl mx-auto px-6 py-24 space-y-24 scroll-mt-24">
-          <h2 className="text-3xl md:text-5xl font-bold text-center mb-16 text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-fuchsia-600">
-            {isEnglish ? "My Tech Stack" : "Mes Compétences"}
+      {/* --- PARCOURS --- */}
+      <section id="parcours" aria-labelledby="parcours-title" className={SECTION}>
+        <div className="grid gap-10 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-16">
+          <h2 id="parcours-title" className="display title-l md:sticky md:top-32 md:self-start">
+            <span className="block">{isEnglish ? "My" : "Mon"}</span>
+            <span className="block text-grey">{isEnglish ? "journey." : "parcours."}</span>
           </h2>
-
-          {/* JEUX VIDÉO */}
-          <div>
-            <h3 className="text-xl font-black uppercase tracking-[0.3em] text-white/20 mb-10 flex items-center gap-4">
-              Game Dev & Engine <div className="h-px flex-1 bg-white/5" />
-            </h3>
-            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4">
-              {skillsData.filter(s => s.category === "game").map(skill => (
-                <SkillIcon key={skill.name} {...skill} />
-              ))}
+          <div className="space-y-14">
+            <div>
+              <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-mute">{isEnglish ? "Experience" : "Expérience"}</h3>
+              {experienceItems.map((item) => <TimelineItem key={`exp-${item.title}`} {...item} />)}
+            </div>
+            <div>
+              <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-mute">{isEnglish ? "Education" : "Formation"}</h3>
+              {educationItems.map((item) => <TimelineItem key={`edu-${item.title}`} {...item} />)}
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* WEB */}
-          <div>
-            <h3 className="text-xl font-black uppercase tracking-[0.3em] text-white/20 mb-10 flex items-center gap-4">
-              Web Stack <div className="h-px flex-1 bg-white/5" />
-            </h3>
-            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4">
-              {skillsData.filter(s => s.category === "web").map(skill => (
-                <SkillIcon key={skill.name} {...skill} />
-              ))}
-            </div>
+      {/* --- COMPÉTENCES --- */}
+      <section id="competences" aria-labelledby="skills-title" className={SECTION}>
+        <h2 id="skills-title" className="display title-l mb-[clamp(28px,4vw,48px)]">
+          {isEnglish ? "My tech stack." : "Mes compétences."}
+        </h2>
+        <SkillsTabs isEnglish={isEnglish} />
+      </section>
+
+      {/* --- PROJETS --- */}
+      <section id="projets" aria-labelledby="projects-title" className="pb-[clamp(64px,7vw,96px)]">
+        <div className="mx-auto max-w-[1440px] px-4 md:px-[max(16px,4vw)]">
+          <div className="mb-[clamp(28px,4vw,48px)] flex flex-wrap items-end justify-between gap-4">
+            <h2 id="projects-title" className="display title-l">{t.titles.projects}.</h2>
+            <p className="max-w-[440px] text-mute">
+              {isEnglish
+                ? "Click a project for the details. Scroll the strip to see more."
+                : "Cliquez sur un projet pour les détails. Faites défiler la bande pour en voir plus."}
+            </p>
           </div>
+        </div>
+        <div className="mx-auto max-w-[1440px] px-4 md:px-[max(16px,4vw)]">
+          <ProjectPanels
+            projects={projects}
+            cta={isEnglish ? "View project" : "Voir le projet"}
+            moreLabel={isEnglish ? "More projects" : "Autres projets"}
+            onOpen={setSelectedProject}
+          />
+        </div>
+      </section>
 
-          {/* OUTILS */}
-          <div>
-            <h3 className="text-xl font-black uppercase tracking-[0.3em] text-white/20 mb-10 flex items-center gap-4">
-              Software & Tools <div className="h-px flex-1 bg-white/5" />
-            </h3>
-            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4">
-              {skillsData.filter(s => s.category === "dev").map(skill => (
-                <SkillIcon key={skill.name} {...skill} />
-              ))}
-            </div>
-          </div>
-        </section>
+      <ContactSection />
+      <Footer />
 
-        {/* --- SECTION PROJETS --- */}
-        <section id="projets" className="max-w-7xl mx-auto scroll-mt-24 mb-32">
-          <h2 className="text-3xl md:text-5xl font-bold text-center mb-20 text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-fuchsia-600">
-            {t.titles.projects}
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {t.projects.map((projectText, index) => {
-              const media = projectsMedia[index];
-              return media ? (
-                <ProjectCard
-                  key={index}
-                  {...projectText}
-                  {...media}
-                  onClick={() => setSelectedProject({ ...projectText, ...media })}
-                  slug=""
-                />
-              ) : null;
-            })}
-          </div>
-        </section>
-
-        <ContactSection />
-      </div>
-
-      <AnimatePresence>
-        {selectedProject && (
-          <PopUP selectedProject={selectedProject} setSelectedProject={setSelectedProject} />
-        )}
-      </AnimatePresence>
+      <PopUP selectedProject={selectedProject} setSelectedProject={setSelectedProject} />
     </main>
   );
 }

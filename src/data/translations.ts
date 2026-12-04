@@ -21,6 +21,7 @@ interface TranslationStructure {
     languageButton: { switchTo: string };
     // J'ai retiré 'available' et 'fullstack' ici
     hero: { jobTitle: string; jobDesc: string };
+    intro: string;
 }
 
 // =====================================
@@ -101,6 +102,7 @@ const fr: TranslationStructure = {
         jobTitle: "Développeur",
         jobDesc: "Développeur web et logiciel, spécialisé en front-end (full-stack web & software).",
     },
+    intro: "Développeur & designer passionné par la création d'expériences numériques immersives. Je mélange logique technique et précision esthétique pour créer des outils et des jeux.",
     timeline: [
         { title: "BUT Informatique", institution: "IUT d'Orsay", period: "Sept 2023 - Présent", description: "Formation en informatique avec spécialisation en développement et réseaux." },
         { title: "Échange International", institution: "UQAC - Chicoutimi", period: "Janvier 2025 - Mai 2025", description: "Semestre d'échange académique au Québec pour découvrir de nouvelles méthodes." },
@@ -135,6 +137,7 @@ const en: TranslationStructure = {
         jobTitle: "Developer",
         jobDesc: "Software & Web Developer, specializing in front-end development (Full-Stack capabilities).",
     },
+    intro: "Developer & designer focused on crafting immersive digital experiences. I blend technical logic with aesthetic precision to build tools and games.",
     timeline: [
         { title: "Associate Degree in CS", institution: "IUT of Orsay", period: "Sept 2023 - Present", description: "Computer science training with a specialization in development and networks." },
         { title: "International Exchange", institution: "UQAC - Chicoutimi", period: "Jan 2025 - May 2025", description: "Academic exchange semester in Quebec." },
